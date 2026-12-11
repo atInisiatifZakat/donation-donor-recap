@@ -10,6 +10,7 @@ use Inisiatif\DonationRecap\Tests\TestCase;
 use Inisiatif\DonationRecap\Models\DonationRecap;
 use Inisiatif\DonationRecap\Jobs\SendingRecapPerDonor;
 use Inisiatif\DonationRecap\Models\DonationRecapDonor;
+use Inisiatif\WhatsappQontakPhp\Illuminate\QontakChannel;
 use Inisiatif\WhatsappQontakPhp\Exceptions\RateLimitException;
 use Inisiatif\WhatsappQontakPhp\Illuminate\ReleaseOnRateLimit;
 use Inisiatif\DonationRecap\Notifications\WhatsAppDonationRecapNotification;
@@ -20,9 +21,10 @@ final class WhatsAppDonationRecapNotificationTest extends TestCase
     {
         $notification = new WhatsAppDonationRecapNotification(new DonationRecap, new DonationRecapDonor);
 
-        $middleware = $notification->middleware(null, 'qontak');
+        $middleware = $notification->middleware(null, QontakChannel::class);
 
         $this->assertCount(1, $middleware);
+        $this->assertSame([], $notification->middleware(null, 'mail'), 'only the WhatsApp job is throttled');
         $this->assertInstanceOf(ReleaseOnRateLimit::class, $middleware[0]);
         $this->assertFalse(\property_exists($notification, 'tries'), 'a released job counts as an attempt');
         $this->assertSame(1, $notification->maxExceptions);
