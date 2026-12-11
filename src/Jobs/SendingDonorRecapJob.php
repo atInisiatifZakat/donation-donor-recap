@@ -24,7 +24,7 @@ final class SendingDonorRecapJob implements ShouldQueue
         $filePath = \sprintf(
             'recaps/donor_list_%s_%s_%s.xls',
             now()->year,
-            $this->data->donationRecapId ?? 'unknown',
+            $this->data->donationRecapId,
             Str::random(10)
         );
 

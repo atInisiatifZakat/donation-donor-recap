@@ -22,7 +22,7 @@ final class DonationSummaries extends Collection
         /** @var DonationRecapDetail|null $item */
         $item = $this->where('category_id', $category->value)->first();
 
-        return $item ? \number_format((float) $item->getTotalAmount()) : '-';
+        return $item ? \number_format($item->getTotalAmount()) : '-';
     }
 
     public function getFormattedZakatTotalAmount(): string

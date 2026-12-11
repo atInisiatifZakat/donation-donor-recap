@@ -17,6 +17,11 @@ use Spatie\QueryBuilder\Exceptions\InvalidFilterValue;
  */
 final class HasDonationFilter implements Filter
 {
+    /**
+     * Laravel 10 declares no template on Eloquent Builder, while the Filter contract passes Builder<TModel>.
+     *
+     * @psalm-param Builder $query
+     */
     public function __invoke(Builder $query, mixed $value, string $property): void
     {
         try {
