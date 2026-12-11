@@ -2,6 +2,15 @@
 
 All notable changes to `donation-donor-recap` will be documented in this file.
 
+## 1.7.0 - 2026-12-11
+
+### What's Changed
+
+* fix(whatsapp): 429 merilis job, recap besar tidak kedaluwarsa by @nuradiyana in https://github.com/atInisiatifZakat/donation-donor-recap/pull/74
+* fix: bersihkan 13 error psalm di main by @nuradiyana in https://github.com/atInisiatifZakat/donation-donor-recap/pull/75
+
+**Full Changelog**: https://github.com/atInisiatifZakat/donation-donor-recap/compare/1.6.0...1.7.0
+
 ## 1.6.0 - 2026-02-25
 
 ### What's Changed
@@ -22,7 +31,7 @@ All notable changes to `donation-donor-recap` will be documented in this file.
 
 ### What's Changed
 
-* Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot[bot] in https://github.com/atInisiatifZakat/donation-donor-recap/pull/67
+* Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot\[bot\] in https://github.com/atInisiatifZakat/donation-donor-recap/pull/67
 * feat: ubah tahun dan tambah debug by @nandi-ir in https://github.com/atInisiatifZakat/donation-donor-recap/pull/68
 
 **Full Changelog**: https://github.com/atInisiatifZakat/donation-donor-recap/compare/1.4.2...1.4.3
@@ -47,8 +56,8 @@ All notable changes to `donation-donor-recap` will be documented in this file.
 
 ### What's Changed
 
-* Bump actions/checkout from 5 to 6 by @dependabot[bot] in https://github.com/atInisiatifZakat/donation-donor-recap/pull/63
-* Bump stefanzweifel/git-auto-commit-action from 6 to 7 by @dependabot[bot] in https://github.com/atInisiatifZakat/donation-donor-recap/pull/62
+* Bump actions/checkout from 5 to 6 by @dependabot\[bot\] in https://github.com/atInisiatifZakat/donation-donor-recap/pull/63
+* Bump stefanzweifel/git-auto-commit-action from 6 to 7 by @dependabot\[bot\] in https://github.com/atInisiatifZakat/donation-donor-recap/pull/62
 * feat: ubah variable body sesuai template baru by @nandi-ir in https://github.com/atInisiatifZakat/donation-donor-recap/pull/64
 
 **Full Changelog**: https://github.com/atInisiatifZakat/donation-donor-recap/compare/1.3.1...1.4.0
@@ -57,9 +66,9 @@ All notable changes to `donation-donor-recap` will be documented in this file.
 
 ### What's Changed
 
-* Bump stefanzweifel/git-auto-commit-action from 5 to 6 by @dependabot[bot] in https://github.com/atInisiatifZakat/donation-donor-recap/pull/58
+* Bump stefanzweifel/git-auto-commit-action from 5 to 6 by @dependabot\[bot\] in https://github.com/atInisiatifZakat/donation-donor-recap/pull/58
 * feat : menambahkan npwp pada laporan by @nandi-ir in https://github.com/atInisiatifZakat/donation-donor-recap/pull/61
-* Bump actions/checkout from 4 to 5 by @dependabot[bot] in https://github.com/atInisiatifZakat/donation-donor-recap/pull/60
+* Bump actions/checkout from 4 to 5 by @dependabot\[bot\] in https://github.com/atInisiatifZakat/donation-donor-recap/pull/60
 
 **Full Changelog**: https://github.com/atInisiatifZakat/donation-donor-recap/compare/1.3.0...1.3.1
 
@@ -68,7 +77,7 @@ All notable changes to `donation-donor-recap` will be documented in this file.
 ### What's Changed
 
 * Fixing bug : donation double when reprocess by @anshour in https://github.com/atInisiatifZakat/donation-donor-recap/pull/56
-* Bump dependabot/fetch-metadata from 2.3.0 to 2.4.0 by @dependabot[bot] in https://github.com/atInisiatifZakat/donation-donor-recap/pull/57
+* Bump dependabot/fetch-metadata from 2.3.0 to 2.4.0 by @dependabot\[bot\] in https://github.com/atInisiatifZakat/donation-donor-recap/pull/57
 * refactor: merubah rate limit saat pengiriman pesan by @ihsanfikri12 in https://github.com/atInisiatifZakat/donation-donor-recap/pull/59
 
 ### New Contributors
