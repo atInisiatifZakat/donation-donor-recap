@@ -21,9 +21,10 @@ use Inisiatif\DonationRecap\Models\DonationRecapDonor;
 use Inisiatif\WhatsappQontakPhp\Illuminate\QontakChannel;
 use Inisiatif\WhatsappQontakPhp\Illuminate\HasQontakSubject;
 use Inisiatif\WhatsappQontakPhp\Illuminate\QontakNotification;
+use Inisiatif\WhatsappQontakPhp\Illuminate\QontakBulkNotification;
 use Inisiatif\WhatsappQontakPhp\Illuminate\QueuedQontakNotification;
 
-final class WhatsAppDonationRecapNotification extends Notification implements HasQontakSubject, QontakNotification, ShouldQueue
+final class WhatsAppDonationRecapNotification extends Notification implements HasQontakSubject, QontakBulkNotification, QontakNotification, ShouldQueue
 {
     use Queueable;
     use QueuedQontakNotification;

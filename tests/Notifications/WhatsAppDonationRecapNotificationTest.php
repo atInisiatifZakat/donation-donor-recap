@@ -27,9 +27,10 @@ final class WhatsAppDonationRecapNotificationTest extends TestCase
         $this->assertFalse(\property_exists($notification, 'tries'), 'a released job counts as an attempt');
         $this->assertSame(1, $notification->maxExceptions);
         $this->assertGreaterThan(\now()->addMinutes(59), $notification->retryUntil());
+        $this->assertTrue($middleware[0]->isBulk(), 'recap only uses the bulk share of the WhatsApp budget');
 
         $job = Mockery::mock(\stdClass::class);
-        $job->shouldReceive('release')->once()->with(32);
+        $job->shouldReceive('release')->once()->with(Mockery::on(fn (int $d): bool => $d >= 32 && $d <= 37));
 
         $middleware[0]->handle($job, fn () => throw RateLimitException::fromResponse(new Response(429, [], '{}')));
     }
