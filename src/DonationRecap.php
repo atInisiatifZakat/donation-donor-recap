@@ -157,7 +157,7 @@ final class DonationRecap
     public static function resolveDonorUsing(\Closure $callback): void
     {
         /** @var DonorResolver $resolver */
-        $resolver = app(Resolvers\Contract\DonorResolver::class);
+        $resolver = app(DonorResolver::class);
 
         $resolver->resolveDonorUsing($callback);
     }
@@ -165,7 +165,7 @@ final class DonationRecap
     public static function resolveDonor(string $id): DonorData
     {
         /** @var DonorResolver $resolver */
-        $resolver = app(Resolvers\Contract\DonorResolver::class);
+        $resolver = app(DonorResolver::class);
 
         return $resolver->resolve($id);
     }

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Inisiatif\DonationRecap\Notifications;
 
 use Illuminate\Bus\Queueable;
-use Illuminate\Queue\InteractsWithQueue;
 use Inisiatif\DonationRecap\Models\Donor;
 use Illuminate\Notifications\Notification;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -20,15 +19,15 @@ use Inisiatif\DonationRecap\DonationRecap as Recap;
 use Inisiatif\WhatsappQontakPhp\Illuminate\Envelope;
 use Inisiatif\DonationRecap\Models\DonationRecapDonor;
 use Inisiatif\WhatsappQontakPhp\Illuminate\QontakChannel;
-use Inisiatif\WhatsappQontakPhp\Illuminate\QontakShouldDelay;
+use Inisiatif\WhatsappQontakPhp\Illuminate\HasQontakSubject;
 use Inisiatif\WhatsappQontakPhp\Illuminate\QontakNotification;
+use Inisiatif\WhatsappQontakPhp\Illuminate\QontakBulkNotification;
+use Inisiatif\WhatsappQontakPhp\Illuminate\QueuedQontakNotification;
 
-final class WhatsAppDonationRecapNotification extends Notification implements QontakNotification, QontakShouldDelay, ShouldQueue
+final class WhatsAppDonationRecapNotification extends Notification implements HasQontakSubject, QontakBulkNotification, QontakNotification, ShouldQueue
 {
-    use InteractsWithQueue;
     use Queueable;
-
-    public int $tries = 1;
+    use QueuedQontakNotification;
 
     public function __construct(
         private readonly DonationRecap $donationRecap,
@@ -73,8 +72,8 @@ final class WhatsAppDonationRecapNotification extends Notification implements Qo
         return $phone->getAttribute('number');
     }
 
-    public function getReleaseDelay(): int
+    public function getQontakSubject(): DonationRecapDonor
     {
-        return 5;
+        return $this->donationRecapDonor;
     }
 }

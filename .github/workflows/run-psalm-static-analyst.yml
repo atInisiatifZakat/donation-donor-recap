@@ -23,8 +23,15 @@ jobs:
           php-version: "8.2"
           coverage: none
 
+      # psalm-baseline.xml is for Psalm 5 on Laravel 10 with laravel-data 3 and query-builder 5, the versions
+      # donation-backend-service runs. Every Laravel 10 release has security advisories, which Composer blocks.
       - name: Install composer dependencies
-        uses: ramsey/composer-install@v3
+        env:
+          COMPOSER_NO_SECURITY_BLOCKING: 1
+        run: |
+          composer remove --dev roave/security-advisories --no-interaction --no-update
+          composer require "laravel/framework:10.*" "orchestra/testbench:8.*" "vimeo/psalm:^5.0" "spatie/laravel-data:^3.0" "spatie/laravel-query-builder:^5.0" --no-interaction --no-update
+          composer update --prefer-dist --no-interaction
 
       - name: Run Psalm
         run: ./vendor/bin/psalm --output-format=github
