@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Inisiatif\DonationRecap\Tests;
 
+use Illuminate\Support\Facades\Schema;
+
 use function Orchestra\Testbench\artisan;
 
 use Orchestra\Testbench\TestCase as Orchestra;
@@ -46,8 +48,11 @@ abstract class TestCase extends Orchestra
 
         artisan($this, 'migrate', ['--database' => 'testing']);
 
-        $this->beforeApplicationDestroyed(
-            fn () => artisan($this, 'migrate:rollback', ['--database' => 'testing'])
-        );
+        // Testbench 10 (Laravel 12) can drop the in-memory database before this runs.
+        $this->beforeApplicationDestroyed(function (): void {
+            if (Schema::connection('testing')->hasTable('migrations')) {
+                artisan($this, 'migrate:rollback', ['--database' => 'testing']);
+            }
+        });
     }
 }

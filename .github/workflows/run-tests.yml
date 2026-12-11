@@ -14,11 +14,13 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
         php: [8.3, 8.2]
-        laravel: [10.*]
+        laravel: [10.*, 12.*]
         stability: [prefer-stable]
         include:
           - laravel: 10.*
             testbench: 8.*
+          - laravel: 12.*
+            testbench: 10.*
 
     name: P${{ matrix.php }} - L${{ matrix.laravel }} - ${{ matrix.stability }} - ${{ matrix.os }}
 
@@ -38,7 +40,17 @@ jobs:
           echo "::add-matcher::${{ runner.tool_cache }}/php.json"
           echo "::add-matcher::${{ runner.tool_cache }}/phpunit.json"
 
+      # Every Laravel 10 release and Carbon 2 (required by Laravel 10) have security advisories, which Composer
+      # blocks. Laravel 10 is still tested because donation-backend-service runs on it.
+      - name: Allow advisories for Laravel 10
+        if: matrix.laravel == '10.*'
+        shell: bash
+        run: |
+          echo "COMPOSER_NO_SECURITY_BLOCKING=1" >> "$GITHUB_ENV"
+          composer remove --dev roave/security-advisories --no-interaction --no-update
+
       - name: Install dependencies
+        shell: bash
         run: |
           composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" --no-interaction --no-update
           composer update --${{ matrix.stability }} --prefer-dist --no-interaction
