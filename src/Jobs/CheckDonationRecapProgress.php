@@ -22,7 +22,8 @@ final class CheckDonationRecapProgress implements ShouldBeUnique, ShouldQueue
 
     public function __construct(
         public readonly DonationRecap $donationRecap,
-        public readonly DonationRecapDonor $donor,
+        // Not used by handle(). Optional because CheckDonationRecapProgressController checks a whole recap.
+        public readonly ?DonationRecapDonor $donor = null,
 
     ) {}
 

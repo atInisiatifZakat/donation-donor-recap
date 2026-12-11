@@ -39,12 +39,16 @@ final class GeneratePdf
             ->showBackground()
             ->format(DonationRecap::getPaperSizeFormat());
 
-        if (DonationRecap::getNodeBinaryPath()) {
-            $browserShot->setNodeBinary(DonationRecap::getNodeBinaryPath());
+        $nodeBinaryPath = DonationRecap::getNodeBinaryPath();
+
+        if ($nodeBinaryPath) {
+            $browserShot->setNodeBinary($nodeBinaryPath);
         }
 
-        if (DonationRecap::getNpmBinaryPath()) {
-            $browserShot->setNpmBinary(DonationRecap::getNpmBinaryPath());
+        $npmBinaryPath = DonationRecap::getNpmBinaryPath();
+
+        if ($npmBinaryPath) {
+            $browserShot->setNpmBinary($npmBinaryPath);
         }
 
         return $browserShot;
