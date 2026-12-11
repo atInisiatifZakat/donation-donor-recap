@@ -32,6 +32,12 @@ final class SendingRecapPerDonor implements ShouldQueue
 
     private const RATE_LIMITER_KEY = 'sending-recap';
 
+    /**
+     * Email and SMS are sent before WhatsApp in the same job, so a retry after an error would send them again.
+     * Releases from the rate limiter above are not exceptions.
+     */
+    public int $maxExceptions = 1;
+
     public function __construct(
         private readonly DonationRecap $donationRecap,
         private readonly DonationRecapDonor $donationRecapDonor,
@@ -102,8 +108,12 @@ final class SendingRecapPerDonor implements ShouldQueue
         return 'sending-recap-donor-'.$this->donationRecapDonor->getKey();
     }
 
+    /**
+     * Every job of a recap is dispatched at once and the rate limiter lets about 22 through per second, so jobs at
+     * the end of a large recap wait well over 5 minutes. They must not expire while waiting.
+     */
     public function retryUntil(): DateTime
     {
-        return now()->addMinutes(5);
+        return now()->addHours(6);
     }
 }
